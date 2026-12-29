@@ -1,7 +1,7 @@
 // Screen code only. All matching happens in search.js.
 (function () {
   'use strict';
-  const { search, loadCompanies, TIER } = window.CompanySearch;
+  const { search, loadCompanies, applyFilters, TIER } = window.CompanySearch;
   const PAGE_SIZE = 20;
 
   const input = document.getElementById('query');
@@ -9,6 +9,11 @@
   const list = document.getElementById('results');
   const suggestions = document.getElementById('suggestions');
   const more = document.getElementById('more');
+
+  const stateSelect = document.getElementById('state');
+  const statusSelect = document.getElementById('status');
+  const clear = document.getElementById('clear');
+  const tips = document.getElementById('tips');
 
   let companies = [];
   let results = [];
@@ -18,7 +23,7 @@
     empty: 'Type a name, former name or company number.',
     'too-vague': 'Add more of the name (at least 3 characters). Words like "Private Limited" are not enough.',
     'too-long': 'That is too long. Use up to 100 characters.',
-    'no-match': 'No company matches. Try fewer words, a former name or the company number.'
+    'no-match': 'No company matches your search.'
   };
 
   // textContent (never innerHTML), so typed or loaded text is never run as code.
@@ -52,7 +57,7 @@
     const item = el('li');
     item.append(el('h2', c.name));
     if (c.old_name) item.append(el('p', 'Formerly ' + c.old_name, 'former'));
-    item.append(el('p', reason(result), 'reason'));
+    if (result.matchedOn) item.append(el('p', reason(result), 'reason'));
 
     const details = el('dl');
     [['Company number', c.company_number], ['State', c.state],
@@ -77,13 +82,39 @@
 
   function run() {
     const outcome = search(input.value, companies);
-    results = outcome.results;
+    const state = stateSelect.value, status = statusSelect.value;
+    const filtering = Boolean(state || status);
+    let found = outcome.results;
+    // No text but a filter chosen: browse the whole list, A to Z.
+    const browsing = outcome.status === 'empty' && filtering;
+    if (browsing) {
+      found = companies.map(company => ({ company })).sort((a, b) =>
+        a.company.name.localeCompare(b.company.name) ||
+        a.company.incorporated.localeCompare(b.company.incorporated));
+    }
+    results = applyFilters(found, state, status);
+    clear.hidden = !filtering;
+    tips.hidden = outcome.status !== 'no-match';
     shown = 0;
     list.replaceChildren();
     suggestions.replaceChildren();
-    message.textContent = outcome.status === 'ok'
-      ? results.length + (results.length === 1 ? ' company found' : ' companies found')
-      : MESSAGES[outcome.status];
+    const count = n => n + (n === 1 ? ' company' : ' companies');
+    const hidden = found.length - results.length;
+    if (outcome.status !== 'ok' && !browsing) {
+      const typed = input.value.trim();
+      message.textContent = typed && !/[a-z0-9]/i.test(typed)
+        ? 'Use English letters or numbers to search.'
+        : MESSAGES[outcome.status];
+    } else if (results.length) {
+      message.textContent = count(results.length) + ' found' +
+        (hidden && !browsing ? ' (' + hidden + ' more hidden by your filters)' : '');
+    } else if (browsing) {
+      message.textContent = 'No company has this state and status. Change or clear a filter.';
+    } else {
+      message.textContent = count(hidden) + ' matched, but your filters hide ' +
+        (hidden === 1 ? 'it' : 'them all') + '. Clear the filters to see ' +
+        (hidden === 1 ? 'it.' : 'them.');
+    }
 
     outcome.suggestions.forEach(c => {
       const button = el('button', 'Did you mean ' + c.company_number + ' (' + c.name + ')?');
@@ -101,8 +132,20 @@
   });
   more.addEventListener('click', showMore);
 
+  stateSelect.addEventListener('change', run);
+  statusSelect.addEventListener('change', run);
+  clear.addEventListener('click', () => {
+    stateSelect.value = statusSelect.value = '';
+    run();
+  });
+
   loadCompanies('companies.csv').then(loaded => {
     companies = loaded;
+    [[stateSelect, 'state'], [statusSelect, 'status']].forEach(([select, key]) => {
+      [...new Set(companies.map(c => c[key]))].sort()
+        .forEach(value => select.add(new Option(value, value)));
+      select.disabled = false;
+    });
     input.disabled = false;
     input.focus();
     run();
