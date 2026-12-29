@@ -159,3 +159,21 @@ test('a half-typed "private" or "limited" still works', () => {
   assert.strictEqual(numbers('manthan logistics p').length, 6);
   assert.strictEqual(numbers('manthan logistics l').length, 7);
 });
+
+const { applyFilters } = require('./search.js');
+const rows = parseCSV(csv);
+const everyone = companies.map(company => ({ company }));
+test('filters alone and together agree with the CSV', () => {
+  for (const [state, status] of [['Kerala', ''], ['', 'Strike Off'], ['Kerala', 'Active']]) {
+    const expected = rows.filter(r => (!state || r.state === state) && (!status || r.status === status));
+    assert.strictEqual(applyFilters(everyone, state, status).length, expected.length);
+  }
+  assert.strictEqual(applyFilters(everyone, '', '').length, 600);
+});
+test('filters narrow a text search and keep its order', () => {
+  const { results } = search('manthan logistics', companies);
+  const out = applyFilters(results, 'Telangana', 'Active');
+  assert.deepStrictEqual(out.map(r => r.company.company_number),
+    ['U16488TG1997PTC100685', 'U98736TG2000PTC157129']);
+  assert.strictEqual(applyFilters(results, 'Telangana', 'Amalgamated').length, 0);
+});
