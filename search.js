@@ -280,7 +280,13 @@
     return response(results.length ? 'ok' : 'no-match', results);
   }
 
-  const api = { parseCSV, prepareCSV, loadCompanies, normalise, editDistance, search, TIER };
+  // Keep the ranked order; "" means "all". Works on search results or plain { company } items.
+  function applyFilters(results, state, status) {
+    return results.filter(r => (!state || r.company.state === state) &&
+                               (!status || r.company.status === status));
+  }
+
+  const api = { applyFilters, parseCSV, prepareCSV, loadCompanies, normalise, editDistance, search, TIER };
   if (typeof module !== 'undefined') module.exports = api;
   else window.CompanySearch = api;
 })();
