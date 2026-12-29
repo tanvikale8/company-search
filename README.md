@@ -1,5 +1,9 @@
 # FileSure company search (take-home)
 
+Live page: https://tanvikale8.github.io/company-search/
+
+State and status filters work with a text search or on their own.
+
 Search logic (Step 1) and a basic search page (Step 2).
 
 Run the page, then open http://localhost:8000
