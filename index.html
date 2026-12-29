@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FileSure · Company Intelligence Desk</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <p class="brand"><span aria-hidden="true">F</span> FileSure</p>
+  <header class="wrap">
+    <div class="hero">
+      <p class="brand">FileSure</p>
       <h1>The Company Intelligence Desk</h1>
       <p class="lead">Find the right company, even by an old name or an imperfect spelling.</p>
       <label for="query">Company name, former name or CIN</label>
@@ -19,7 +19,6 @@
         <button id="erase" type="button" aria-label="Clear search" hidden>×</button>
         <ul id="auto" role="listbox" hidden></ul>
       </div>
-      <dl id="stats"></dl>
     </div>
   </header>
   <main class="wrap">
@@ -45,8 +44,8 @@
     <footer>Demonstration list of made-up companies.</footer>
   </main>
   <dialog id="details" aria-labelledby="detail-name"></dialog>
-  <script src="search.js"></script>
-  <script src="helpers.js"></script>
-  <script src="app.js"></script>
+  <script src="search.js?v=3"></script>
+  <script src="helpers.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
