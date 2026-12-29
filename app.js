@@ -42,10 +42,11 @@
     const c = result.company, item = el('li', '', 'card'), badges = el('p', '', 'badges');
     badges.append(statusBadge(c));
     if (matchLabel(result)) badges.append(badge(matchLabel(result), 'match'));
-    item.append(badges, el('h2', c.name));
-    if (c.old_name) item.append(el('p', 'Formerly ' + c.old_name, 'muted'));
-    item.append(el('p', c.company_number, 'cin'), el('p', c.state + ' · Incorporated ' + formatDate(c.incorporated), 'muted'));
-    const view = button('View details', () => openDetails(c));
+    item.append(el('h2', c.name), el('p', 'CIN: ' + c.company_number, 'small'));
+    if (c.old_name) item.append(el('p', 'Formerly ' + c.old_name, 'small'));
+    item.append(el('p', c.state + ' · Incorporated ' + formatDate(c.incorporated), 'small'), badges);
+    const view = button('View details →', () => openDetails(c));
+    view.className = 'link';
     view.setAttribute('aria-label', 'View details of ' + c.name + ', ' + c.company_number);
     item.append(view);
     return item;
