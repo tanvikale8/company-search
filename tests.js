@@ -177,3 +177,29 @@ test('filters narrow a text search and keep its order', () => {
     ['U16488TG1997PTC100685', 'U98736TG2000PTC157129']);
   assert.strictEqual(applyFilters(results, 'Telangana', 'Amalgamated').length, 0);
 });
+
+const { sortResults, matchLabel, toCSV, FIELDS } = require('./helpers.js');
+test('data: unique CINs and every field present', () => {
+  assert.strictEqual(new Set(rows.map(r => r.company_number)).size, 600);
+  assert.ok(rows.every(r => FIELDS.every(f => f === 'old_name' || r[f])));
+});
+test('every state and status combination matches the CSV', () => {
+  for (const st of ['', ...new Set(rows.map(r => r.state))]) {
+    for (const su of ['', ...new Set(rows.map(r => r.status))]) {
+      const expected = rows.filter(r => (!st || r.state === st) && (!su || r.status === su)).map(r => r.company_number);
+      assert.deepStrictEqual(applyFilters(everyone, st, su).map(r => r.company.company_number), expected);
+    }
+  }
+});
+test('sorting keeps relevance by default and reverses cleanly', () => {
+  const { results } = search('harbourly trading pvt ltd', companies);
+  assert.strictEqual(sortResults(results, 'relevance'), results);
+  assert.strictEqual(sortResults(results, 'az')[0].company.name, 'Harbourly Trading Limited');
+  assert.strictEqual(sortResults(results, 'za')[0].company.name, 'Manthan Logistics Private Limited');
+  assert.strictEqual(results[0].matchedOn, 'former');
+  assert.deepStrictEqual(results.map(matchLabel), ['Exact match · former name', 'Strong match']);
+});
+test('CSV export reads back unchanged', () => {
+  assert.deepStrictEqual(parseCSV(toCSV(everyone)), rows);
+  assert.ok(toCSV([{ company: { ...rows[0], name: '=1+1, "x"' } }]).includes('"\'=1+1, ""x"""'));
+});
