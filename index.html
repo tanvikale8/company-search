@@ -5,33 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FileSure · Company Intelligence Desk</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
-  <header class="wrap">
-    <div class="hero">
-      <p class="brand">FileSure</p>
-      <h1>The Company Intelligence Desk</h1>
-      <p class="lead">Find the right company, even by an old name or an imperfect spelling.</p>
-      <label for="query">Company name, former name or CIN</label>
+  <div class="wrap">
+  <div class="shell">
+    <header class="hero">
+      <p class="brand"><span aria-hidden="true">F</span> FileSure</p>
+      <h1>Discover. Search. Verify.</h1>
+      <p class="lead">Find company information with confidence.</p>
+      <label class="sr" for="query">Company name, former name or CIN</label>
       <div class="search">
-        <input id="query" type="text" role="combobox" aria-expanded="false" aria-controls="auto" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="search" disabled placeholder="e.g. Manthan Logistics">
+        <input id="query" type="text" role="combobox" aria-expanded="false" aria-controls="auto" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="search" disabled placeholder="Search company name, former name or CIN...">
         <button id="erase" type="button" aria-label="Clear search" hidden>×</button>
         <ul id="auto" role="listbox" hidden></ul>
       </div>
-    </div>
   </header>
-  <main class="wrap">
+  <main class="panel">
     <div class="controls">
-      <label>State <select id="state" disabled><option value="">All states</option></select></label>
-      <label>Status <select id="status" disabled><option value="">All statuses</option></select></label>
-      <label>Sort by <select id="sort" disabled>
-        <option value="relevance">Most relevant</option><option value="az">Company name A–Z</option><option value="za">Company name Z–A</option>
-      </select></label>
-      <button id="export" type="button" disabled>Export CSV</button>
+      <select id="state" aria-label="State" disabled><option value="">All states</option></select>
+      <select id="status" aria-label="Status" disabled><option value="">All statuses</option></select>
+      <select id="sort" aria-label="Sort by" disabled>
+        <option value="relevance">Sort: Relevant</option><option value="az">Sort: Name A–Z</option><option value="za">Sort: Name Z–A</option>
+      </select>
     </div>
     <div id="chips"></div>
-    <p id="message" role="status">Loading the company list…</p>
+    <div class="toolbar">
+      <p id="message" role="status">Loading the company list…</p>
+      <button id="export" type="button" disabled>Export CSV</button>
+    </div>
     <div id="suggestions"></div>
     <ul id="tips" hidden>
       <li>Check the spelling.</li>
@@ -41,11 +43,13 @@
     </ul>
     <ul id="results"></ul>
     <button id="more" type="button" hidden>Show more</button>
-    <footer>Demonstration list of made-up companies.</footer>
   </main>
+  </div>
+    <footer>Demonstration list of made-up companies.</footer>
+  </div>
   <dialog id="details" aria-labelledby="detail-name"></dialog>
-  <script src="search.js?v=3"></script>
-  <script src="helpers.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="search.js?v=4"></script>
+  <script src="helpers.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
