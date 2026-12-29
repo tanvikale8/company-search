@@ -29,3 +29,5 @@ Needs Node.js 18 or newer.
 A short, half-typed piece such as `i`, `in`, `l`, `li`, `p` or `pr` is accepted when it
 begins an unused "India", "Private" or "Limited" in a name. This keeps results from
 disappearing while someone is still typing.
+
+The page also has autocomplete, sorting, company details with Copy CIN, and CSV export of the matching companies (`helpers.js`).
