@@ -30,7 +30,7 @@
     { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(value));
 
   const badge = (text, kind) => el('span', text, 'badge ' + (kind || ''));
-  const statusBadge = c => badge(c.status, c.status === 'Active' ? 'active' : 'inactive');
+  const statusBadge = c => badge(c.status, c.status.toLowerCase().replace(/ /g, '-'));
   function button(text, onClick) {
     const b = el('button', text);
     b.type = 'button';
@@ -41,7 +41,7 @@
   function card(result) {
     const c = result.company, item = el('li', '', 'card'), badges = el('p', '', 'badges');
     badges.append(statusBadge(c));
-    if (matchLabel(result)) badges.append(badge(matchLabel(result)));
+    if (matchLabel(result)) badges.append(badge(matchLabel(result), 'match'));
     item.append(badges, el('h2', c.name));
     if (c.old_name) item.append(el('p', 'Formerly ' + c.old_name, 'muted'));
     item.append(el('p', c.company_number, 'cin'), el('p', c.state + ' · Incorporated ' + formatDate(c.incorporated), 'muted'));
@@ -201,13 +201,6 @@
     companies = loaded;
     [[stateSelect, 'state'], [statusSelect, 'status']].forEach(([select, key]) => {
       [...new Set(companies.map(c => c[key]))].sort().forEach(v => select.add(new Option(v, v)));
-    });
-    const live = companies.filter(c => c.status === 'Active').length;
-    [['Total companies', companies.length], ['Active', live], ['Not active', companies.length - live],
-     ['States covered', stateSelect.options.length - 1]].forEach(([k, v]) => {
-      const box = el('div');
-      box.append(el('dt', k), el('dd', String(v)));
-      $('stats').append(box);
     });
     [input, stateSelect, statusSelect, sortSelect].forEach(x => { x.disabled = false; });
     input.focus({ preventScroll: true });
