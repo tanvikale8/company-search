@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FileSure · Company Intelligence Desk</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <header class="wrap">
+    <div class="hero">
+      <p class="brand">FileSure</p>
+      <h1>The Company Intelligence Desk</h1>
+      <p class="lead">Find the right company, even by an old name or an imperfect spelling.</p>
+      <label for="query">Company name, former name or CIN</label>
+      <div class="search">
+        <input id="query" type="text" role="combobox" aria-expanded="false" aria-controls="auto" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="search" disabled placeholder="e.g. Manthan Logistics">
+        <button id="erase" type="button" aria-label="Clear search" hidden>×</button>
+        <ul id="auto" role="listbox" hidden></ul>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="controls">
+      <label>State <select id="state" disabled><option value="">All states</option></select></label>
+      <label>Status <select id="status" disabled><option value="">All statuses</option></select></label>
+      <label>Sort by <select id="sort" disabled>
+        <option value="relevance">Most relevant</option><option value="az">Company name A–Z</option><option value="za">Company name Z–A</option>
+      </select></label>
+      <button id="export" type="button" disabled>Export CSV</button>
+    </div>
+    <div id="chips"></div>
+    <p id="message" role="status">Loading the company list…</p>
+    <div id="suggestions"></div>
+    <ul id="tips" hidden>
+      <li>Check the spelling.</li>
+      <li>Try a shorter part of the name, without extra words such as a city.</li>
+      <li>Try the company's former name.</li>
+      <li>Search by company number (CIN).</li>
+    </ul>
+    <ul id="results"></ul>
+    <button id="more" type="button" hidden>Show more</button>
+    <footer>Demonstration list of made-up companies.</footer>
+  </main>
+  <dialog id="details" aria-labelledby="detail-name"></dialog>
+  <script src="search.js?v=3"></script>
+  <script src="helpers.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>

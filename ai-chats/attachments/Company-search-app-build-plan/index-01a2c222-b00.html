@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company search</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Find a company</h1>
+    <label for="query">Current name, former name or company number (CIN)</label>
+    <input id="query" type="search" autocomplete="off" spellcheck="false" disabled
+           placeholder="For example, Manthan Logistics">
+    <div class="filters">
+      <label>State <select id="state" disabled><option value="">All states</option></select></label>
+      <label>Status <select id="status" disabled><option value="">All statuses</option></select></label>
+      <button id="clear" type="button" hidden>Clear filters</button>
+    </div>
+    <p id="message" role="status">Loading the company list…</p>
+    <div id="suggestions"></div>
+    <ul id="tips" hidden>
+      <li>Check the spelling.</li>
+      <li>Try a shorter part of the name, without extra words such as a city.</li>
+      <li>Try the company's former name.</li>
+      <li>Search by company number (CIN).</li>
+    </ul>
+    <ul id="results"></ul>
+    <button id="more" type="button" hidden>Show more</button>
+    <footer>Demonstration list of made-up companies.</footer>
+  </main>
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
